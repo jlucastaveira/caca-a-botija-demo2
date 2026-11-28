@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_script"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_texto"]
+font_size = 18
+outline_size = 6
+outline_color = Color(0.07, 0.08, 0.16, 1)
+
+[node name="HUD" type="CanvasLayer" groups=["hud"]]
+script = ExtResource("1_script")
+
+[node name="Vidas" type="HBoxContainer" parent="."]
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 112.0
+offset_bottom = 34.0
+theme_override_constants/separation = 4
+
+[node name="Covas" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -152.0
+offset_top = 10.0
+offset_right = -12.0
+offset_bottom = 36.0
+grow_horizontal = 0
+text = "Covas: 0/0"
+label_settings = SubResource("LabelSettings_texto")
+horizontal_alignment = 2
+
+[node name="Tempo" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -120.0
+offset_top = 10.0
+offset_right = 120.0
+offset_bottom = 36.0
+grow_horizontal = 2
+text = "Amanhecer em 3:00"
+label_settings = SubResource("LabelSettings_texto")
+horizontal_alignment = 1
+
+[node name="Dica" type="Label" parent="."]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -46.0
+offset_right = 200.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Aperte E para cavar"
+label_settings = SubResource("LabelSettings_texto")
+horizontal_alignment = 1

@@ -1,0 +1,39 @@
+CAÇA À BOTIJA - Créditos de assets de terceiros
+================================================
+
+Todos os sons e a música abaixo têm licença CC0 (domínio público):
+uso livre, inclusive em trabalhos acadêmicos, sem necessidade de autorização.
+
+MÚSICA
+- "Insistent: background loop" - yd (OpenGameArt)
+  https://opengameart.org/content/insistent-background-loop
+  Arquivo no jogo: assets/audio/musica_noite.ogg
+
+EFEITOS SONOROS
+- "Ghost" - Ogrebane (OpenGameArt)
+  https://opengameart.org/content/ghost
+  Usado em: alma_dano.wav (alma sofrendo dano, cortado em 1,3 s)
+
+- "Digging Underground" - Almitory (OpenGameArt)
+  https://opengameart.org/content/digging-underground
+  Usado em: cavar.wav (escavação, cortado em 1,8 s)
+
+- "RPG Sound Pack" - artisticdude (OpenGameArt)
+  https://opengameart.org/content/rpg-sound-pack
+  Usado em: golpe_pa.wav (battle/swing), vitoria.wav (battle/magic1),
+			derrota.wav (NPC/shade8),
+			dano_jogador.wav (NPC/beetle/bite-small2 + NPC/shade/shade2 juntos)
+
+- "RPG Audio" - Kenney (kenney.nl)
+  https://kenney.nl/assets/rpg-audio
+  Usado em: botija.wav (handleCoins)
+
+ARTE
+- Tileset de deserto: "PixelWorlds Desert tileset" - Gray Cat Games (itch.io)
+  https://graycatgames.itch.io/desert-tileset
+- Sprites do sertanejo, alma penada, botija, candeeiro e construções:
+  gerados com IA (Gemini e ChatGPT) a partir de prompts do autor e ajustados
+  (fundo, escala e grade).
+
+USO DE IA
+- A IA foi usada na geração das imagens (sprites). 

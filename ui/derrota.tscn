@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/tela_final.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/alma_menu.png" id="2_img"]
+[ext_resource type="AudioStream" path="res://assets/audio/derrota.wav" id="a_der"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_titulo"]
+font_size = 44
+font_color = Color(0.75, 0.85, 0.95, 1)
+outline_size = 10
+outline_color = Color(0.07, 0.05, 0.12, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sub"]
+font_size = 16
+font_color = Color(0.85, 0.76, 0.6, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_texto"]
+font_size = 13
+font_color = Color(0.82, 0.84, 0.9, 1)
+
+[node name="Derrota" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Fundo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.07, 0.09, 0.18, 1)
+
+[node name="Titulo" type="Label" parent="."]
+layout_mode = 0
+offset_top = 18.0
+offset_right = 640.0
+offset_bottom = 78.0
+text = "FIM DE JOGO"
+label_settings = SubResource("LabelSettings_titulo")
+horizontal_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="."]
+layout_mode = 0
+offset_top = 76.0
+offset_right = 640.0
+offset_bottom = 100.0
+text = "A noite acabou mal..."
+label_settings = SubResource("LabelSettings_sub")
+horizontal_alignment = 1
+
+[node name="Imagem" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 292.0
+offset_top = 108.0
+offset_right = 348.0
+offset_bottom = 179.0
+texture = ExtResource("2_img")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Texto" type="Label" parent="."]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 185.0
+offset_right = 580.0
+offset_bottom = 235.0
+text = "As almas penadas te pegaram ou o galo cantou antes da botija aparecer. Ela continua enterrada, esperando o próximo corajoso."
+label_settings = SubResource("LabelSettings_texto")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Botoes" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 278.0
+offset_right = 420.0
+offset_bottom = 346.0
+theme_override_constants/separation = 8
+
+[node name="JogarDeNovo" type="Button" parent="Botoes"]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+text = "Tentar de novo"
+
+[node name="Menu" type="Button" parent="Botoes"]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+text = "Menu"
+
+
+[node name="Som" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("a_der")
+autoplay = true

@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://b3gl1bpvw3flf"]
+
+[ext_resource type="Texture2D" uid="uid://7iss5st4rbc3" path="res://assets/sprites/alma_penada_flutuando.png" id="1_amonn"]
+[ext_resource type="Script" uid="uid://deahr832xemq1" path="res://scripts/alma_penada.gd" id="1_cxd3v"]
+[ext_resource type="AudioStream" path="res://assets/audio/alma_dano.wav" id="a_alma"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxd3v"]
+atlas = ExtResource("1_amonn")
+region = Rect2(0, 0, 56, 71)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d6nn4"]
+atlas = ExtResource("1_amonn")
+region = Rect2(56, 0, 56, 71)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q8s8m"]
+atlas = ExtResource("1_amonn")
+region = Rect2(112, 0, 56, 71)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l5v4o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cxd3v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d6nn4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q8s8m")
+}],
+"loop": 1,
+"name": &"flutuar",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l5v4o"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_apfyn"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t1kmu"]
+radius = 11.0
+
+[node name="AlmaPenada" type="CharacterBody2D" unique_id=31251910]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_cxd3v")
+velocidade = 60.0
+raio_deteccao = 180.0
+vida = 4
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=298314197]
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_l5v4o")
+animation = &"flutuar"
+offset = Vector2(0, -35)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=644083829]
+shape = SubResource("CircleShape2D_l5v4o")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=1667816865 groups=["hitbox_inimigo"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=7569018]
+position = Vector2(0, -15)
+shape = SubResource("CircleShape2D_apfyn")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=702862073]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=197539601]
+position = Vector2(0, -22)
+shape = SubResource("CircleShape2D_t1kmu")
+
+
+[node name="SomDano" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("a_alma")

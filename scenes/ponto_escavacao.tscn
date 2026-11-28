@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ponto_escavacao.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/monte_de_terra.png" id="2_monte"]
+[ext_resource type="Texture2D" path="res://assets/sprites/botija.png" id="3_botija"]
+[ext_resource type="AudioStream" path="res://assets/audio/cavar.wav" id="a_cavar"]
+[ext_resource type="AudioStream" path="res://assets/audio/botija.wav" id="a_botija"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_area"]
+radius = 18.0
+
+[sub_resource type="Gradient" id="Gradient_brilho"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_brilho"]
+gradient = SubResource("Gradient_brilho")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="PontoEscavacao" type="Area2D" groups=["ponto_escavacao"]]
+script = ExtResource("1_script")
+
+[node name="Monte" type="Sprite2D" parent="."]
+texture = ExtResource("2_monte")
+offset = Vector2(0, -12)
+hframes = 2
+
+[node name="Botija" type="Sprite2D" parent="."]
+position = Vector2(0, -6)
+texture = ExtResource("3_botija")
+offset = Vector2(0, -21)
+
+[node name="Brilho" type="PointLight2D" parent="Botija"]
+position = Vector2(0, -20)
+color = Color(1, 0.75, 0.25, 1)
+energy = 1.5
+texture = SubResource("GradientTexture2D_brilho")
+
+[node name="Particulas" type="CPUParticles2D" parent="."]
+position = Vector2(0, -6)
+emitting = false
+amount = 18
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 220)
+initial_velocity_min = 50.0
+initial_velocity_max = 90.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+color = Color(0.42, 0.27, 0.15, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_area")
+
+
+[node name="SomCavar" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("a_cavar")
+
+
+[node name="SomBotija" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("a_botija")

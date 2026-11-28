@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dfuge6bl6rk4u"]
+
+[ext_resource type="Texture2D" uid="uid://46m7mc71bs5m" path="res://assets/sprites/casa_taipa.png" id="1_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
+size = Vector2(90, 34)
+
+[node name="CasaTaipa" type="StaticBody2D" unique_id=1198213703]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=681502048]
+texture = ExtResource("1_tex")
+offset = Vector2(0, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=602064701]
+position = Vector2(0, -17)
+shape = SubResource("RectangleShape2D_base")

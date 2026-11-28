@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://duemtc6boar2q"]
+
+[ext_resource type="Script" uid="uid://bisrqi81g65n2" path="res://scripts/menu.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dh6kk3w6gs4iv" path="res://assets/sprites/sertanejo_menu.png" id="2_img"]
+[ext_resource type="AudioStream" uid="uid://b7u8es7a235ac" path="res://assets/audio/musica_noite.ogg" id="a_mus"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_titulo"]
+font_size = 44
+font_color = Color(0.95, 0.64, 0.23, 1)
+outline_size = 10
+outline_color = Color(0.07, 0.05, 0.12, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sub"]
+font_color = Color(0.85, 0.76, 0.6, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_texto"]
+font_size = 13
+font_color = Color(0.82, 0.84, 0.9, 1)
+
+[node name="Menu" type="Control" unique_id=1965043683]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Fundo" type="ColorRect" parent="." unique_id=78427259]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.07, 0.09, 0.18, 1)
+
+[node name="Titulo" type="Label" parent="." unique_id=235585375]
+layout_mode = 0
+offset_top = 18.0
+offset_right = 640.0
+offset_bottom = 78.0
+text = "CAÇA À BOTIJA"
+label_settings = SubResource("LabelSettings_titulo")
+horizontal_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="." unique_id=723611531]
+layout_mode = 0
+offset_top = 76.0
+offset_right = 640.0
+offset_bottom = 100.0
+text = "Noites Cabulosas do Ceará"
+label_settings = SubResource("LabelSettings_sub")
+horizontal_alignment = 1
+
+[node name="Imagem" type="TextureRect" parent="." unique_id=287033649]
+layout_mode = 0
+offset_left = 295.0
+offset_top = 108.0
+offset_right = 345.0
+offset_bottom = 204.0
+texture = ExtResource("2_img")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Texto" type="Label" parent="." unique_id=298092523]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 210.0
+offset_right = 580.0
+offset_bottom = 260.0
+text = "Encontre a botija antes do amanhecer e antes que as almas penadas te peguem.
+WASD/setas: andar   ·   Espaço/clique: golpe de pá   ·   E: cavar"
+label_settings = SubResource("LabelSettings_texto")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Creditos" type="Label" parent="." unique_id=50283386]
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 344.0
+offset_right = 632.0
+offset_bottom = 359.0
+theme_override_font_sizes/font_size = 9
+text = "Sons CC0: Kenney.nl, artisticdude, Ogrebane, Almitory  ·  Música: \"Insistent\" de yd  ·  Tileset: Gray Cat Games  ·  Ver CREDITOS.txt"
+horizontal_alignment = 1
+
+[node name="Botoes" type="VBoxContainer" parent="." unique_id=138317136]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 268.0
+offset_right = 420.0
+offset_bottom = 336.0
+theme_override_constants/separation = 8
+
+[node name="Jogar" type="Button" parent="Botoes" unique_id=1649810466]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+text = "Jogar"
+
+[node name="Sair" type="Button" parent="Botoes" unique_id=1672617576]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+text = "Sair"
+
+[node name="Musica" type="AudioStreamPlayer" parent="." unique_id=1673887063]
+stream = ExtResource("a_mus")
+volume_db = -2.0
+autoplay = true
